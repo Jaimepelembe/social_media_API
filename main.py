@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.params import Body
 
 app = FastAPI()
 
@@ -10,3 +11,7 @@ async def root():
 @app.get("/posts")
 def get_posts():
     return {"data":"This is your post"}
+
+@app.post("/posts")
+def create_posts(post:dict=Body(...)):
+    return {"message":"Sucessfully created posts.","data":post}
